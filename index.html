@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SkyWatch — a live multi-city weather dashboard powered by Open-Meteo." />
+    <title>SkyWatch Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">SkyWatch</span>
+        </div>
+        <nav class="header-nav">
+          <button class="nav-btn active" data-view="dashboard" aria-label="Dashboard view">Dashboard</button>
+          <button class="nav-btn" data-view="favorites" aria-label="Favorites view">
+            Favorites <span id="fav-count" class="fav-badge">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SEARCH -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Live conditions · Open-Meteo API</p>
+        <h1 class="hero-title">What's the sky doing<br /><em>right now?</em></h1>
+        <div class="search-bar" role="search">
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Search a city… e.g. Tokyo, Lagos, Kigali"
+            aria-label="Search city"
+            autocomplete="off"
+          />
+          <button id="search-btn" class="search-btn" aria-label="Search">Search</button>
+        </div>
+        <div id="search-error" class="search-error" role="alert" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <div class="section-header">
+          <h2 class="section-title">Cities</h2>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="hot">Hot (&gt;25°C)</button>
+            <button class="filter-btn" data-filter="cold">Cold (&lt;10°C)</button>
+            <button class="filter-btn" data-filter="moderate">Moderate</button>
+          </div>
+        </div>
+
+        <!-- States -->
+        <div id="loading-state" class="state-box loading-state" aria-live="polite">
+          <div class="spinner"></div>
+          <p>Fetching weather data…</p>
+        </div>
+
+        <div id="error-state" class="state-box error-state" hidden aria-live="assertive">
+          <span class="state-icon">⚠</span>
+          <p id="error-message">Something went wrong.</p>
+          <button id="retry-btn" class="retry-btn">Retry</button>
+        </div>
+
+        <div id="empty-state" class="state-box empty-state" hidden>
+          <span class="state-icon">◌</span>
+          <p>No cities match this filter.</p>
+        </div>
+
+        <!-- Grid -->
+        <div id="city-grid" class="city-grid" hidden></div>
+      </section>
+
+      <!-- DETAIL VIEW -->
+      <section id="view-detail" class="view" hidden>
+        <button id="back-btn" class="back-btn">← Back to dashboard</button>
+        <div id="detail-content" class="detail-content"></div>
+      </section>
+
+      <!-- FAVORITES VIEW -->
+      <section id="view-favorites" class="view" hidden>
+        <div class="section-header">
+          <h2 class="section-title">Your Favorites</h2>
+        </div>
+        <div id="empty-favorites" class="state-box empty-state">
+          <span class="state-icon">☆</span>
+          <p>No favorites yet. Star a city to save it here.</p>
+        </div>
+        <div id="favorites-grid" class="city-grid" hidden></div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Powered by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Open-source weather API · No API key required</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
